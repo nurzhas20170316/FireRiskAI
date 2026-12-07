@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FireRisk AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  оқу жобасы, өндірістік қауіпсіздік — нақты, сенімді
+   IDEA   цех есігіне ілінетін өрт қауіптілігі санатының тақтайшасы
+   PICTURE тірі калькулятордың нәтижесі: үлкен санат тақтайшасы + ықтималдық жолақтары
+   COLOUR ақ негіз, сигналдық қызыл, қауіпсіздік сарысы, қара; түнде графит
+   TYPE   Archivo кең 800 + Archivo
+   LAYOUT ноутбук: енгізу сол жақта, тақтайша оң жақта; телефон: тақырып, тақтайша, енгізу */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#555,#b5b5b5);--red:#d7261e;--yel:#ffc400;--soft:light-dark(#f4f4f2,#1e1e1e);--line:light-dark(#d9d9d6,#333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:18px}
+p{max-width:68ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+.logo{font-weight:900;font-stretch:120%;font-size:20px;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo i{width:22px;height:22px;background:var(--red);clip-path:polygon(50% 0,100% 100%,0 100%);display:inline-block}
+nav a{color:inherit;text-decoration:none;font-size:15px;padding:6px 0}
+nav a:hover{color:var(--yel)}
+@media(max-width:600px){.navl{display:flex;gap:14px;overflow-x:auto;width:100%}.navl a{flex:none}}
+</style>
+<nav><div class="wrap">
+  <span class="logo"><i></i>FireRisk AI</span>
+  <span class="navl">
+    <a href="#tool">Болжау</a><a href="#problem">Мәселе</a><a href="#how">Жұмыс принципі</a><a href="#cats">Санаттар</a><a href="#model">Модель</a><a href="#author">Автор</a>
+  </span>
+</div></nav>
+
+<style>
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{margin:14px 0 0;font-size:17px;color:#fff}
+.hero .by{font-size:15px;opacity:.95;justify-self:end;text-align:right}
+.hero .by b{display:block;font-size:20px;font-stretch:110%}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.hero .by{justify-self:start;text-align:left}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>Өндірістік ортадағы өрт қаупінің шартты санатын болжау жүйесі</h1>
+    <p>FireRisk AI цехтың, қойманың немесе қондырғының деректерін талдап, үй-жайдың жарылыс-өрт қауіптілігі санатын (А, Б, В1–В4, Г, Д) және ағымдағы қауіп деңгейін алдын ала бағалайды.</p>
+  </div>
+  <div class="by">Орындаған<b>Наурызбаев Али</b></div>
+</div></header>
+
+<style>
+#tool .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.panel{background:var(--soft);border:1px solid var(--line);padding:20px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.presets button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.presets button:hover,.presets button.on{background:var(--ink);color:var(--bg)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.f{margin-bottom:16px}
+.f label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px;margin-bottom:6px}
+.f label output{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.f small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+select{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;height:44px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;background:linear-gradient(90deg,var(--yel),var(--red))}
+input[type=range]::-moz-range-track{height:8px;background:linear-gradient(90deg,var(--yel),var(--red))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;background:var(--ink);border:3px solid var(--bg);border-radius:50%}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--ink);border:3px solid var(--bg);border-radius:50%}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:15px}
+.chk input{width:22px;height:22px;accent-color:var(--red)}
+.res{position:sticky;top:76px}
+.plate{background:#fff;color:#111;border:6px solid #111;padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;box-shadow:10px 10px 0 var(--yel)}
+.plate .tri{width:clamp(110px,16vw,170px);aspect-ratio:1/.9;background:#111;clip-path:polygon(50% 0,100% 100%,0 100%);display:grid;place-items:end center;padding-bottom:8%}
+.plate .tri span{display:grid;place-items:center;width:72%;aspect-ratio:1/.6;background:var(--yel);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);font-weight:900;font-stretch:120%;font-size:clamp(30px,5vw,52px);color:#111;line-height:1}
+.plate small{font-size:13px;color:#444;display:block}
+.plate .cname{font-weight:900;font-stretch:115%;font-size:clamp(26px,3.4vw,38px);line-height:1}
+.plate .cdesc{font-size:15px;margin-top:6px}
+.meter{margin-top:22px}
+.meter .bar{height:16px;background:linear-gradient(90deg,#2e9d4f,var(--yel) 50%,var(--red));position:relative}
+.meter .pin{position:absolute;top:-6px;width:4px;height:28px;background:var(--ink);transition:left .4s}
+.meter .lab{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.score{display:flex;align-items:baseline;gap:10px;margin-top:18px;flex-wrap:wrap}
+.score b{font-size:clamp(40px,6vw,64px);font-weight:900;font-stretch:115%;line-height:1;font-variant-numeric:tabular-nums}
+.probs{margin-top:16px;display:grid;gap:5px}
+.pr{display:grid;grid-template-columns:3em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:14px}
+.pr .t{height:14px;background:var(--line)}
+.pr .t i{display:block;height:100%;background:var(--ink);transition:width .4s}
+.pr.top .t i{background:var(--red)}
+.pr em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.adv{margin-top:16px;border-left:4px solid var(--red);padding:4px 0 4px 12px;font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:820px){#tool .wrap{grid-template-columns:1fr}.res{position:static;order:-1}}
+@media(max-width:420px){.plate{grid-template-columns:1fr;justify-items:start}.row2{grid-template-columns:1fr}}
+</style>
+<section class="band" id="tool"><div class="wrap">
+  <div class="panel">
+    <h3 style="font-size:24px;margin-bottom:12px">Үй-жай параметрлері</h3>
+    <div class="presets" id="presets"></div>
+    <div class="f">
+      <label for="sub">Негізгі зат түрі</label>
+      <select id="sub">
+        <option value="gas">Жанғыш газдар (сутек, метан, пропан)</option>
+        <option value="lvzh">Тез тұтанатын сұйықтар, тұтану t° ≤ 28 °C</option>
+        <option value="dust">Жанғыш шаң, талшық, тұтану t° &gt; 28 °C сұйықтар</option>
+        <option value="solid">Жанғыш және қиын жанатын қатты заттар, майлар</option>
+        <option value="hot">Ыстық, балқытылған жанбайтын заттар</option>
+        <option value="cold">Суық күйдегі жанбайтын заттар</option>
+      </select>
+    </div>
+    <div class="f">
+      <label for="dp">Есептік жарылыс артық қысымы, ΔP <output id="dpo"></output></label>
+      <input type="range" id="dp" min="0" max="20" step="0.1">
+      <small>Шекті мән — 5 кПа. Одан асса үй-жай жарылыс-өрт қауіпті болып саналады.</small>
+    </div>
+    <div class="f">
+      <label for="q">Меншікті өрт жүктемесі, q <output id="qo"></output></label>
+      <input type="range" id="q" min="0" max="3000" step="10">
+      <small>В1–В4 шекаралары: 2200 / 1400 / 180 МДж/м².</small>
+    </div>
+    <div class="row2">
+      <div class="f">
+        <label for="t">Ауа температурасы <output id="to"></output></label>
+        <input type="range" id="t" min="-20" max="60" step="1">
+      </div>
+      <div class="f">
+        <label for="h">Ылғалдылық <output id="ho"></output></label>
+        <input type="range" id="h" min="5" max="95" step="1">
+      </div>
+    </div>
+    <div class="f">
+      <label for="vent">Желдету</label>
+      <select id="vent">
+        <option value="0">Авариялық + ағынды-сорғыш желдету</option>
+        <option value="1">Тек жалпы алмасу желдетуі</option>
+        <option value="2">Табиғи желдету немесе жоқ</option>
+      </select>
+    </div>
+    <label class="chk"><input type="checkbox" id="ign"> Ашық от, ұшқын немесе қызатын беттер бар</label>
+    <label class="chk"><input type="checkbox" id="aps"> Автоматты өрт сөндіру жүйесі орнатылған</label>
+    <button class="btn" id="reset" type="button" style="margin-top:10px">Бастапқы күйге қайтару</button>
+  </div>
+
+  <div class="res" aria-live="polite">
+    <div class="plate">
+      <div class="tri"><span id="cl">Б</span></div>
+      <div>
+        <small>Болжанған шартты санат</small>
+        <div class="cname" id="cn">Санат Б</div>
+        <div class="cdesc" id="cd"></div>
+      </div>
+    </div>
+    <div class="score"><b id="sc">0</b><span>/ 100 — ағымдағы қауіп индексі, <strong id="lv"></strong></span></div>
+    <div class="meter"><div class="bar"><div class="pin" id="pin"></div></div><div class="lab"><span>төмен</span><span>орташа</span><span>жоғары</span></div></div>
+    <div class="probs" id="probs"></div>
+    <div class="adv" id="adv"></div>
+    <p class="note">Демо-модель: санат ережелер бойынша, ықтималдық пен индекс шартты бағалау ретінде есептеледі. Мысалдардағы цех деректері ойдан алынған. Ресми санатты тек нормативтік әдістеме бойынша есеп анықтайды.</p>
+  </div>
+</div></section>
+
+<style>
+.dark{background:var(--ink);color:var(--bg)}
+.dark .lead{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:26px}
+.cols3 div{border-top:4px solid var(--yel);padding-top:12px}
+.cols3 h3{font-size:20px;margin-bottom:8px}
+.cols3 p{margin:0;font-size:16px}
+@media(max-width:720px){.cols3{grid-template-columns:1fr}}
+</style>
+<section class="band dark" id="problem"><div class="wrap">
+  <h2>Санатты қате анықтау — өрт қауіпсіздігі шараларын қате таңдау</h2>
+  <p class="lead">Үй-жайдың санаты өрт сигнализациясы, автоматты сөндіру, желдету, электр жабдығының жарылыстан қорғалуы және эвакуация талаптарын анықтайды. Технологиялық процесс өзгергенде санат та өзгеруі мүмкін, бірақ қайта есептеу көбіне кешігеді.</p>
+  <div class="cols3">
+    <div><h3>Қолмен есептеу</h3><p>Әр үй-жай үшін заттардың мөлшері, жарылыс қысымы мен өрт жүктемесі бөлек есептеледі. Бұл уақыт алады және қателікке бейім.</p></div>
+    <div><h3>Өзгермелі жағдай</h3><p>Қоймадағы материал көлемі, температура, желдету күйі күн сайын өзгереді. Статикалық санат бұл өзгерісті көрсетпейді.</p></div>
+    <div><h3>Ерте ескерту</h3><p>Жүйе қауіп шегіне жақындағанда инженерге хабар береді, сондықтан алдын алу шаралары уақытында қабылданады.</p></div>
+  </div>
+</div></section>
+
+<style>
+.route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:30px}
+.route::before{content:"";position:absolute;left:0;right:0;top:27px;height:6px;background:var(--red)}
+.st{position:relative}
+.st .dot{width:60px;height:60px;border-radius:50%;background:var(--bg);border:6px solid var(--red);display:grid;place-items:center;margin-bottom:14px}
+.st .dot svg{width:26px;height:26px}
+.st h3{font-size:19px;margin-bottom:6px}
+.st p{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:820px){.route{grid-template-columns:1fr;gap:20px;padding-left:0}.route::before{left:27px;right:auto;top:0;bottom:0;width:6px;height:auto}.st{display:grid;grid-template-columns:60px minmax(0,1fr);gap:0 16px}.st .dot{grid-row:span 2;margin:0}}
+</style>
+<section class="band" id="how"><div class="wrap">
+  <h2>Деректен санатқа дейін бес қадам</h2>
+  <p class="lead">Жүйе датчиктер мен кәсіпорынның технологиялық құжаттарындағы деректерді біріктіріп, оларды нормативтік ережелер мен машиналық оқыту моделі арқылы өңдейді.</p>
+  <div class="route">
+    <div class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="3"/><path d="M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg></div><h3>Деректер жинау</h3><p>Температура, ылғалдылық, газ концентрациясы, желдету күйі, заттардың тізімі мен мөлшері.</p></div>
+    <div class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 6h16M7 12h10M10 18h4"/></svg></div><h3>Алдын ала өңдеу</h3><p>Шуды сүзу, бос мәндерді толтыру, өлшем бірліктерін біріздендіру.</p></div>
+    <div class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Белгілер есебі</h3><p>ΔP артық қысымы, меншікті өрт жүктемесі q, тұтану температурасы бойынша топ.</p></div>
+    <div class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7.5 7.5 11 16.5M16.5 7.5 13 16.5M8 6h8"/></svg></div><h3>ML болжамы</h3><p>Модель санатты және әр санаттың ықтималдығын шығарады, ережелік тексерумен салыстырады.</p></div>
+    <div class="st"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3 2 20h20L12 3zM12 10v4M12 17v.5"/></svg></div><h3>Ескерту</h3><p>Дашбордта санат пен қауіп индексі көрсетіледі, шекке жақындағанда хабарлама жіберіледі.</p></div>
+  </div>
+</div></section>
+
+<style>
+#cats{background:var(--soft)}
+.tbl{overflow-x:auto;margin-top:22px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--bg)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800;border-bottom:3px solid var(--ink)}
+td.c{font-weight:900;font-stretch:115%;font-size:22px;white-space:nowrap}
+td.c span{display:inline-block;min-width:2.2em;text-align:center;padding:2px 6px;background:var(--yel);color:#111}
+tr.hz td.c span{background:var(--red);color:#fff}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-weight:400;font-size:13px}}
+</style>
+<section class="band" id="cats"><div class="wrap">
+  <h2>Жарылыс-өрт және өрт қауіптілігі санаттары</h2>
+  <p class="lead">Жүйе үй-жайларды жарылыс-өрт және өрт қауіптілігі бойынша жалпы қабылданған жіктемеге сүйеніп бағалайды. Санат ең қауіптіден (А) ең аз қауіптіге (Д) қарай анықталады.</p>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Санат</th><th>Қауіптілік</th><th>Заттар мен материалдар</th><th>Негізгі шарт</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table></div>
+</div></section>
+
+<style>
+#model .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.feat{display:grid;gap:8px;margin-top:8px}
+.feat div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.feat b{white-space:nowrap}
+ol.steps{padding-left:1.3em;margin:0}
+ol.steps li{margin-bottom:10px}
+.stack2{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stack2 span{border:2px solid var(--ink);padding:6px 12px;font-weight:600;font-size:15px}
+@media(max-width:720px){#model .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band" id="model"><div class="wrap">
+  <div>
+    <h2>Модель ережелер мен машиналық оқытуды біріктіреді</h2>
+    <p>Нормативтік ережелер санаттың нақты шекараларын береді, ал жіктеу моделі (Random Forest немесе градиенттік бустинг) толық емес не шулы деректер жағдайында ең ықтимал санатты және сенімділік деңгейін бағалайды. Екі нәтиже сәйкес келмесе, жүйе үй-жайды қолмен тексеруге белгілейді.</p>
+    <ol class="steps">
+      <li>Кәсіпорын үй-жайларының тарихи деректерінен оқыту жиынын құру.</li>
+      <li>Модельді оқыту және кросс-валидация арқылы тексеру (accuracy, F1, қателер матрицасы).</li>
+      <li>Ең маңызды белгілерді анықтау және нәтижені инженерге түсіндіру.</li>
+      <li>Жүйені веб-интерфейс арқылы пайдалануға енгізу.</li>
+    </ol>
+    <div class="stack2"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>FastAPI</span><span>HTML / CSS / JS</span></div>
+  </div>
+  <div>
+    <h3 style="font-size:24px;margin-bottom:6px">Модельдің кіріс белгілері</h3>
+    <div class="feat">
+      <div>Заттың түрі және тұтану температурасы<b>санаттық</b></div>
+      <div>Есептік жарылыс артық қысымы ΔP<b>кПа</b></div>
+      <div>Меншікті өрт жүктемесі q<b>МДж/м²</b></div>
+      <div>Ауа температурасы<b>°C</b></div>
+      <div>Салыстырмалы ылғалдылық<b>%</b></div>
+      <div>Желдету түрі мен күйі<b>санаттық</b></div>
+      <div>Тұтану көздерінің болуы<b>иә / жоқ</b></div>
+      <div>Автоматты өрт сөндіру жүйесі<b>иә / жоқ</b></div>
+    </div>
+    <p style="font-size:15px;color:var(--mute)">Шығыс: санат (А, Б, В1–В4, Г, Д), әр санаттың ықтималдығы және 0–100 қауіп индексі.</p>
+  </div>
+</div></section>
+
+<style>
+#author{background:var(--red);color:#fff}
+#author .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
+#author p{color:#fff}
+.card{background:#fff;color:#111;padding:22px;border:5px solid #111}
+.card small{display:block;color:#444;font-size:13px}
+.card b{display:block;font-size:28px;font-weight:900;font-stretch:112%;line-height:1.1;margin:4px 0 12px}
+.card a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:#111;color:#fff;text-decoration:none;font-weight:700}
+@media(max-width:720px){#author .wrap{grid-template-columns:1fr}}
+footer{background:var(--ink);color:var(--bg);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+<section class="band" id="author"><div class="wrap">
+  <div>
+    <h2>Жоба мақсаты</h2>
+    <p>Өндірістік үй-жайлардың өрт қауіптілігі санатын жылдам әрі түсінікті бағалайтын құрал жасау, қауіп өскен сәтте инженерге уақытында ескерту беру және өрт қауіпсіздігі шараларын жоспарлауды жеңілдету.</p>
+  </div>
+  <div class="card">
+    <small>Орындаған</small>
+    <b>Наурызбаев Али</b>
+    <a href="#tool">Болжауды қайта көру</a>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:22px"><div class="wrap">
+  <span><strong>FireRisk AI</strong> — өрт қаупінің шартты санатын болжау жүйесі</span>
+  <span>© 2026 Наурызбаев Али</span>
+</div></footer>
+
+<script>
+{
+const CATS=[
+ {k:'А',n:'Санат А',h:'Жарылыс-өрт қауіпті',m:'Жанғыш газдар, тұтану t° ≤ 28 °C тез тұтанатын сұйықтар',c:'ΔP > 5 кПа',d:'Жарылыс-өрт қаупі ең жоғары. Жарылыстан қорғалған жабдық, авариялық желдету, газ анализаторлары қажет.',hz:1},
+ {k:'Б',n:'Санат Б',h:'Жарылыс-өрт қауіпті',m:'Жанғыш шаңдар мен талшықтар, тұтану t° > 28 °C сұйықтар',c:'ΔP > 5 кПа',d:'Жарылыс-өрт қауіпті. Шаң жиналуын бақылау және тұтану көздерін болдырмау маңызды.',hz:1},
+ {k:'В1',n:'Санат В1',h:'Өрт қауіпті',m:'Жанғыш және қиын жанатын сұйықтар, қатты заттар',c:'q > 2200 МДж/м²',d:'Өрт жүктемесі өте жоғары. Автоматты өрт сөндіру мен сигнализация міндетті деп қарастырылады.'},
+ {k:'В2',n:'Санат В2',h:'Өрт қауіпті',m:'Сол заттар, орташа жоғары жүктеме',c:'1401–2200 МДж/м²',d:'Өрт жүктемесі жоғары. Материалдарды бөлек сақтау және сигнализация ұсынылады.'},
+ {k:'В3',n:'Санат В3',h:'Өрт қауіпті',m:'Сол заттар, орташа жүктеме',c:'181–1400 МДж/м²',d:'Орташа өрт жүктемесі. Өрт сигнализациясы және бастапқы сөндіру құралдары қажет.'},
+ {k:'В4',n:'Санат В4',h:'Өрт қауіпті',m:'Сол заттар, аз мөлшерде',c:'1–180 МДж/м²',d:'Өрт жүктемесі аз. Жанғыш материалдардың орналасуын бақылау жеткілікті.'},
+ {k:'Г',n:'Санат Г',h:'Орташа өрт қаупі',m:'Ыстық, балқытылған жанбайтын заттар, отын ретінде жағылатын заттар',c:'Сәулелі жылу, ұшқын, жалын',d:'Ыстық беттер мен жалын көзі бар. Жылу оқшаулау және жанғыш заттарды алыс ұстау қажет.'},
+ {k:'Д',n:'Санат Д',h:'Төмен өрт қаупі',m:'Суық күйдегі жанбайтын заттар',c:'А–Г шарттары орындалмайды',d:'Өрт қаупі төмен. Жалпы өрт қауіпсіздігі ережелері жеткілікті.'}
+];
+const PRE=[
+ {n:'Бояу цехы',v:{sub:'lvzh',dp:7.2,q:950,t:28,h:40,vent:'1',ign:false,aps:true}},
+ {n:'Газ тарату пункті',v:{sub:'gas',dp:12.5,q:120,t:18,h:55,vent:'0',ign:false,aps:false}},
+ {n:'Ағаш өңдеу',v:{sub:'dust',dp:3.1,q:1650,t:24,h:30,vent:'1',ign:true,aps:false}},
+ {n:'Қағаз қоймасы',v:{sub:'solid',dp:0,q:2450,t:22,h:35,vent:'2',ign:false,aps:true}},
+ {n:'Құю цехы',v:{sub:'hot',dp:0,q:60,t:42,h:25,vent:'1',ign:true,aps:false}},
+ {n:'Металл қоймасы',v:{sub:'cold',dp:0,q:0,t:12,h:60,vent:'2',ign:false,aps:false}}
+];
+const $=id=>document.getElementById(id);
+const ids=['sub','dp','q','t','h','vent','ign','aps'];
+document.getElementById('tb').innerHTML=CATS.map(c=>`<tr class="${c.hz?'hz':''}"><td class="c" data-l="Санат"><span>${c.k}</span></td><td data-l="Қауіптілік">${c.h}</td><td data-l="Заттар">${c.m}</td><td data-l="Шарт">${c.c}</td></tr>`).join('');
+$('presets').innerHTML=PRE.map((p,i)=>`<button type="button" data-i="${i}">${p.n}</button>`).join('');
+
+function set(v){for(const k of ids){const e=$(k);if(e.type==='checkbox')e.checked=v[k];else e.value=v[k]}}
+function get(){return{sub:$('sub').value,dp:+$('dp').value,q:+$('q').value,t:+$('t').value,h:+$('h').value,vent:+$('vent').value,ign:$('ign').checked,aps:$('aps').checked}}
+
+function vcat(q){if(q>2200)return 2;if(q>1400)return 3;if(q>180)return 4;if(q>=1)return 5;return 7}
+function vmargin(q){const b=[1,180,1400,2200];let m=Infinity,near=null;for(const x of b){const d=Math.abs(q-x);if(d<m){m=d;near=x}}return{m:Math.min(1,m/250),nb:q>=near?vcat(near-1):vcat(near+1)}}
+
+function classify(s){
+  let i,mar=1,nb=null;
+  if(s.sub==='gas'||s.sub==='lvzh'||s.sub==='dust'){
+    const top=s.sub==='dust'?1:0;
+    if(s.dp>5){i=top;mar=Math.min(1,(s.dp-5)/3);nb=vcat(s.q)}
+    else{i=vcat(s.q);const a=Math.min(1,(5-s.dp)/3),b=vmargin(s.q);if(a<b.m){mar=a;nb=top}else{mar=b.m;nb=b.nb}}
+  }else if(s.sub==='solid'){i=vcat(s.q);const b=vmargin(s.q);mar=b.m;nb=b.nb}
+  else if(s.sub==='hot'){i=6;mar=.9;nb=5}
+  else{i=7;mar=.9;nb=6}
+  return{i,mar,nb}
+}
+
+function calc(){
+  const s=get(),r=classify(s);
+  const base=[88,76,64,54,42,30,34,8][r.i];
+  let sc=base+(s.t>30?(s.t-30)*.5:0)+(s.h<35?(35-s.h)*.25:0)+s.vent*6+(s.ign?9:0)-(s.aps?10:0);
+  sc=Math.round(Math.max(0,Math.min(100,sc)));
+  const conf=.55+.4*r.mar;
+  const p=CATS.map((_,j)=>j===r.i?conf:0);
+  const rest=1-conf;
+  if(r.nb!=null&&r.nb!==r.i){p[r.nb]+=rest*.75;const o=CATS.length-2;CATS.forEach((_,j)=>{if(j!==r.i&&j!==r.nb)p[j]+=rest*.25/o})}
+  else CATS.forEach((_,j)=>{if(j!==r.i)p[j]+=rest/(CATS.length-1)});
+  const c=CATS[r.i];
+  $('cl').textContent=c.k;$('cn').textContent=c.n;$('cd').textContent=c.h+'. '+c.m+'.';
+  $('sc').textContent=sc;
+  $('lv').textContent=sc>=70?'жоғары':sc>=40?'орташа':'төмен';
+  $('pin').style.left='calc('+sc+'% - 2px)';
+  const ord=CATS.map((c,j)=>({c,p:p[j],j})).sort((a,b)=>b.p-a.p).slice(0,4);
+  $('probs').innerHTML=ord.map(o=>`<div class="pr ${o.j===r.i?'top':''}"><b>${o.c.k}</b><div class="t"><i style="width:${(o.p*100).toFixed(1)}%"></i></div><em>${Math.round(o.p*100)}%</em></div>`).join('');
+  let a=c.d;
+  if(s.ign&&r.i<2)a+=' Тұтану көздерін дереу жою керек.';
+  if(s.vent===2&&r.i<2)a+=' Табиғи желдету бұл санат үшін жеткіліксіз.';
+  if(!s.aps&&r.i>=2&&r.i<=3)a+=' Автоматты өрт сөндіру жүйесін орнатуды қарастырыңыз.';
+  $('adv').textContent=a;
+  $('dpo').textContent=s.dp.toFixed(1)+' кПа';$('qo').textContent=s.q+' МДж/м²';$('to').textContent=s.t+' °C';$('ho').textContent=s.h+' %';
+  try{localStorage.setItem('firerisk',JSON.stringify(s))}catch(e){}
+}
+function mark(i){document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(PRE[+b.dataset.i].v);mark(+b.dataset.i);calc()});
+for(const k of ids)$(k).addEventListener('input',()=>{mark(-1);calc()});
+$('reset').addEventListener('click',()=>{set(PRE[0].v);mark(0);calc()});
+let saved=null;try{saved=JSON.parse(localStorage.getItem('firerisk'))}catch(e){}
+if(saved&&saved.sub){saved.vent=String(saved.vent);set(saved);mark(-1)}else{set(PRE[0].v);mark(0)}
+calc();
+}
+</script>
+</body>
+</html>
